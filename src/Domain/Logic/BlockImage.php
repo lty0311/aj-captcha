@@ -149,22 +149,18 @@ class BlockImage extends BaseImage
                      [1, 0], [-1, 0],
                      [1, 1], [1, -1],
                      [-1, 1], [-1, -1],
-                 ] as $distance) //周围八个点
+                 ] as $distance) //边框取5个点，4个角取3个点，其余取8个点
         {
             $pointX = $x + $distance[0];
             $pointY = $y + $distance[1];
             if ($pointX < 0 || $pointX >= $image->getWidth() || $pointY < 0 || $pointY >= $image->height()) {
                 continue;
             }
-
             [$r, $g, $b, $a] = $image->pickColor($pointX, $pointY);
-            //边框取5个点，4个角取3个点，其余取8个点
-            if ($this->isOpacity($a)) {
-                $red[] = $r;
-                $green[] = $g;
-                $blue[] = $b;
-                $alpha[] = $a;
-            }
+            $red[] = $r;
+            $green[] = $g;
+            $blue[] = $b;
+            $alpha[] = $a;
         }
         return [$this->avg($red), $this->avg($green), $this->avg($blue), $this->avg($alpha)];
     }
